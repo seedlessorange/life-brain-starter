@@ -93,6 +93,9 @@ ROOT_FILES = [
     # and the wrong one is four unread KB rather than a missing step.
     "START HERE (Windows).md",
     "START HERE (Mac).md",
+    # One brain across several Apple devices: it lives on the always-on Mac,
+    # and a laptop and a phone open the same page over Tailscale.
+    "START HERE (Mac mini, MacBook, iPhone).md",
     # The pretty front door: one self-contained page that pitches the brain
     # and condenses both walkthroughs, for friends who won't open a .md.
     # Also what the owner sends alongside (or ahead of) the zip itself.

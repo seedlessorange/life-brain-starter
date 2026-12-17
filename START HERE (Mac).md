@@ -9,6 +9,10 @@ download running in the background. **You do not need to know anything about
 Terminal** — Step 2 teaches you the one thing you need, and it takes ten
 seconds.
 
+If you also have a Mac mini and an iPhone, start with **`START HERE (Mac
+mini, MacBook, iPhone).md`** instead. It puts the brain on the mini, sends
+you back here for the basic setup, and then connects the other two devices.
+
 If you get stuck at any point, double-click **`Check My Setup.command`** — it
 looks at your machine and tells you which step is unfinished.
 

@@ -6,6 +6,14 @@ What is decaying, meaning deadlines gone past, things you have not touched in we
 
 It is plain markdown files, a page that renders them, and a map. Claude Code does the upkeep so you never have to. There is no account, no app to install, no database, and no subscription beyond the Claude one you already have. Your files live on your machine. When Claude reads them to do its part, that text goes to Anthropic to be processed, exactly as in any Claude conversation, so the section on security below is worth five minutes.
 
+## How it compares
+
+A chat with Claude, ChatGPT or Gemini answers when you ask. What it knows about your life is whatever you last told it, so it cannot tell you that the letting agency has owed you an answer for nine days. The brain keeps that state in files you can read and correct, works out what is late without being asked, and can have the day's plan on the page before you are up. A chat also needs no setup, and the brain takes about twenty minutes and a computer to live on.
+
+An Obsidian-style second brain is a vault of notes that you write, link and keep tidy yourself, sometimes with an AI plugin to search it. It suits reading notes and ideas, and it goes stale when the filing falls behind. The brain is a folder of markdown files too, and it opens in Obsidian. Here Claude sorts what you drop in and keeps the dates and the ranking current. It is also narrower than a vault. It tracks your projects, your deadlines and the people you owe a reply, and it is a poor home for a library of notes.
+
+The newer personal agents, OpenClaw and the ones like it, go further than the brain does. They hold the keys to your accounts and act for you, answering messages and booking things while you are away. The brain stops one step earlier. It drafts and prepares, and you press send. Every run it starts sits in a sandbox that stops it writing outside the brain's folder and, with two small exceptions listed under Security below, keeps it off the internet. That limits what an email or a web page written to trick the AI can do. If you want an assistant that books the flight for you, an agent is the better tool.
+
 ## What you need
 
 Python 3, free from [python.org/downloads](https://www.python.org/downloads/). On Windows, tick "Add python.exe to PATH" on the first screen of the installer. That one checkbox is the difference between everything working and nothing working. Macs and most Linux machines already have it.
@@ -15,6 +23,8 @@ Python 3, free from [python.org/downloads](https://www.python.org/downloads/). O
 ## Start it
 
 If you have never used a terminal, open `START HERE (Mac).md` or `START HERE (Windows).md` instead of this file. Same setup, walked through step by step, assuming nothing. This README assumes you are already comfortable at a command line.
+
+If you have a Mac mini, a MacBook and an iPhone, `START HERE (Mac mini, MacBook, iPhone).md` sets up one brain across all three: it lives on the mini, and the other two open the same page.
 
 Unzip this folder wherever you keep things, `Documents\life-brain` for instance, then:
 
