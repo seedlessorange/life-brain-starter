@@ -1,0 +1,589 @@
+/* ============================================================ AFTERGLOW
+   Full skin, baked only when "afterglow" is active, emitted after the
+   token and theme blocks. Spec: design/skins/AFTERGLOW.md. Black glass lit from
+   below: the ground is a flat near-black, and the colour lives inside a
+   few tiles that glow at their foot (the plan in ember, a countdown in
+   violet). Everything else is a plain black
+   panel with a hairline edge and its title inside. Controls are white
+   capsules; numerals are big and light. Afterglow is dark in BOTH themes: it
+   pins its own base tokens, like Orbit. Faces, state dots and round
+   buttons stay round; the five state colours keep their meanings.
+   Every rule is scoped :root[data-style="afterglow"]: the skin loads before
+   page.css and wins only on specificity. */
+
+:root[data-style="afterglow"]{
+  color-scheme:dark;
+  --paper:oklch(.13 .004 300);
+  --surface:oklch(.18 .006 300);
+  --sunken:oklch(.10 .004 300);
+  --ink:oklch(.97 .004 80);
+  --dim:oklch(.82 .006 80);
+  --faint:oklch(.68 .008 80);
+  --line:oklch(.27 .006 300);
+  --line2:oklch(.40 .008 300);
+
+  /* the accent is a warm near-white: links, fills and the FAB follow it,
+     so a filled control comes out as a white capsule. The page writes
+     var(--paper) on accent fills, which is near-black here. */
+  --green:oklch(.96 .008 80);
+  --greenbg:oklch(.24 .006 300);
+
+  /* Afterglow's own */
+  --ember:oklch(.72 .17 42);
+  --ember-deep:oklch(.52 .15 38);
+  --violet:oklch(.66 .19 290);
+  --leaf:oklch(.66 .13 155);
+  --em-panel:oklch(.165 .005 300);
+  --em-hair:oklch(.30 .006 300);
+  --em-ring:oklch(.55 .006 300);
+  --em-cell:oklch(.25 .005 300);
+  --em-glass:oklch(.25 .005 300 / .78);
+  --em-glass-hi:oklch(.36 .005 300 / .85);
+  --em-ondark:oklch(.17 .005 300);          /* text on a white capsule */
+
+  /* the orb's canvases read these */
+  --orb:oklch(80% .14 50);
+  --orb-listen:oklch(90% .09 80);
+  --orb-glow:oklch(72% .16 45 / .16);
+
+  /* the states, re-tuned for black; meanings unchanged */
+  /* late is a true red, due soon a browner terracotta: 40 degrees of hue
+     apart, so the two dots read apart at a glance */
+  --terra:oklch(.72 .12 62);
+  --bad:oklch(.68 .20 22);   --badbg:oklch(.25 .07 22);
+  --wait:oklch(.86 .12 95);  --waitbg:oklch(.27 .04 95);
+  --cold:oklch(.76 .09 240); --coldbg:oklch(.25 .04 245);
+  --ok:oklch(.78 .14 152);   --okt:oklch(.25 .05 152);
+
+  --shadow:none;
+  --shadow-lift:0 22px 50px -22px oklch(0 0 0 / .9);
+  --r-xl:32px;--r-lg:28px;--r-card:26px;--r-md:20px;--r-btn:16px;--r-sm:12px;
+
+  --serif:'Archivo','Helvetica Neue',-apple-system,sans-serif;
+  --sans:'Hanken Grotesk',-apple-system,system-ui,sans-serif;
+  --coach:'Newsreader',Georgia,serif;
+  --em-num:'Archivo','Helvetica Neue',sans-serif;
+
+  /* the glow tiles: near-black at the top, one colour rising from the
+     foot. The linear part stops at a shade white text still reads on
+     (4.5:1); the bright bloom sits in the last 40px, under the padding. */
+  --em-tile-edge:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.04);
+  --em-glow-ember:
+    radial-gradient(70% 30px at 50% 100%,oklch(.74 .15 46 / .55),transparent),
+    linear-gradient(180deg,oklch(.16 .006 300) 0,oklch(.19 .03 40) 38%,
+      oklch(.36 .11 38) 78%,oklch(.50 .15 38) 100%);
+  --em-glow-violet:
+    radial-gradient(70% 40px at 50% 100%,oklch(.70 .17 290 / .5),transparent),
+    linear-gradient(180deg,oklch(.16 .008 300) 0,oklch(.24 .08 288) 55%,
+      oklch(.44 .17 288) 100%);
+  --em-glow-leaf:
+    radial-gradient(70% 40px at 50% 100%,oklch(.66 .12 155 / .45),transparent),
+    linear-gradient(180deg,oklch(.16 .006 300) 0,oklch(.22 .04 158) 55%,
+      oklch(.40 .09 156) 100%);
+  /* the low glows: one lead card per tab beyond Today. The colour stays
+     dark where words sit (state colours still read on it) and the bright
+     bloom lives in the bottom padding */
+  --em-lo-ember:
+    radial-gradient(75% 34px at 50% 100%,oklch(.70 .16 44 / .55),transparent),
+    linear-gradient(180deg,oklch(.165 .005 300) 0,oklch(.18 .03 40) 45%,
+      oklch(.30 .10 38) 100%);
+  --em-lo-violet:
+    radial-gradient(75% 34px at 50% 100%,oklch(.66 .18 290 / .55),transparent),
+    linear-gradient(180deg,oklch(.165 .006 300) 0,oklch(.19 .05 290) 45%,
+      oklch(.30 .13 288) 100%);
+  --em-lo-leaf:
+    radial-gradient(75% 34px at 50% 100%,oklch(.64 .12 155 / .5),transparent),
+    linear-gradient(180deg,oklch(.165 .005 300) 0,oklch(.19 .03 158) 45%,
+      oklch(.30 .08 156) 100%);
+}
+
+/* ------------------------------------------------------------ the ground */
+:root[data-style="afterglow"] body{background:var(--paper);color:var(--ink);
+  font-variant-numeric:tabular-nums}
+:root[data-style="afterglow"] ::selection{background:oklch(.52 .15 38 / .55);color:var(--ink)}
+:root[data-style="afterglow"] .pav{
+  background:oklch(36% .06 var(--pavh));color:oklch(88% .05 var(--pavh))}
+:root[data-style="afterglow"] .artvid{mix-blend-mode:normal}
+/* a link is warm white with a dim underline; orange stays the due-soon
+   state. The page's base rule paints every plain link in --terra. */
+:root[data-style="afterglow"] :is(.doc,.coach,.hero-why,.dwhy,.rowwhy) a:not(.mini):not(.act){
+  color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;
+  text-decoration-color:color-mix(in oklab,var(--ink) 38%,transparent);
+  text-underline-offset:3px}
+/* a plain link re-points the page's --terra to ink on itself only, so the
+   base rule turns white while nav links keep their own colours and stay
+   un-underlined; a script can leave an empty class="" behind, which counts
+   as plain */
+:root[data-style="afterglow"] :where(a:not([class]),a[class=""],a.plink){--terra:var(--ink);
+  text-decoration-color:color-mix(in oklab,var(--ink) 38%,transparent);text-underline-offset:3px}
+:root[data-style="afterglow"] ul.tasks li.done .ttext a{color:inherit}
+:root[data-style="afterglow"] a.nwhead{color:var(--ink)}
+:root[data-style="afterglow"] a.nwhead:hover{color:var(--ember)}
+
+/* ---------------------------------------------------- no squiggles here */
+:root[data-style="afterglow"] .wav,
+:root[data-style="afterglow"] :is(.eyebrow,.area)::after,
+:root[data-style="afterglow"] #queue>h2::after,:root[data-style="afterglow"] #drafts>h2::after,
+:root[data-style="afterglow"] #connections>h2::after,:root[data-style="afterglow"] #recordings>h2::after,
+:root[data-style="afterglow"] #newfiles>h2::after,:root[data-style="afterglow"] #people>h2::after,
+:root[data-style="afterglow"] #attention>h2::after,:root[data-style="afterglow"] #all>h2::after,
+:root[data-style="afterglow"] .doc h2::after,:root[data-style="afterglow"] .todaydoc h2::after,
+:root[data-style="afterglow"] .todaydoc>h1::after{display:none;content:none}
+:root[data-font][data-style="afterglow"] .empty::before{display:none}
+:root[data-font][data-style="afterglow"]:root :is(.eyebrow,.area,.todaydoc>h2){padding-bottom:0}
+:root[data-font][data-style="afterglow"] :is(.tiernote,.hnote,.tnote){font-family:var(--coach)}
+
+/* --------------------------------------------------------------- labels
+   Sentence case and small: a section's title is 1.05rem in white, a
+   caption beside it is grey. No tracked capitals, no mono. */
+:root[data-style="afterglow"] :is(.eyebrow,.area,.todaydoc>h2,.doc>h2){
+  font:500 1.05rem/1.35 var(--sans);letter-spacing:-.005em;text-transform:none;
+  color:var(--ink)}
+:root[data-style="afterglow"] .area .csub,:root[data-style="afterglow"] .area .agn,
+:root[data-style="afterglow"] .eyebrow .csub{font:500 .74rem/1 var(--sans);letter-spacing:0;
+  color:var(--faint);background:none;padding:0}
+/* a count that wants her: an ember disc with a white numeral */
+:root[data-style="afterglow"] .foryou>.area .csub{display:inline-grid;place-items:center;
+  min-width:20px;height:20px;padding:0 6px;border-radius:999px;margin-left:6px;
+  background:oklch(.55 .17 38);color:#fff;font:600 .72rem/1 var(--sans);vertical-align:2px}
+
+/* A GROUP inside a section is a small grey caption, no hairline of its
+   own: an area under Needs you, a stage, a For-you kind. */
+:root[data-style="afterglow"] :is(.agroup>h3.area,.stack>h3.area,[id="attention"]>h3.area,
+  .pdtray>h3.area:not(:first-child),.trgroup,.ballgroup>.balllabel){
+  font:500 .76rem/1.4 var(--sans);letter-spacing:0;text-transform:none;
+  color:var(--faint);margin:22px 0 4px}
+:root[data-style="afterglow"] :is(.agroup:first-of-type>h3.area,.stack>h3.area:first-child,
+  [id="attention"]>h2+h3.area,.pdtray>h2+h3.area){margin-top:12px}
+
+/* the page's other small labels drop their tracked capitals too: table
+   heads, the horizons' "next", a goal tag, the season's group labels,
+   the gear's section labels, the news headings */
+:root[data-style="afterglow"] :is(main th,.hznext b,.tgoal,.szglabel,.aplabel,.nwsec h3,.nwgh,.nwgh b){
+  text-transform:none;letter-spacing:0}
+
+/* ------------------------------------------------------------- headings
+   Archivo, light. Nothing on the page is heavier than 600. */
+:root[data-style="afterglow"] h1,:root[data-style="afterglow"] h2{font-family:var(--serif);
+  font-weight:400;letter-spacing:-.01em}
+:root[data-style="afterglow"] b,:root[data-style="afterglow"] strong{font-weight:600}
+:root[data-style="afterglow"] .todaydoc h1,:root[data-style="afterglow"] .doc h1{
+  font:300 clamp(1.7rem,2.4vw,2.2rem)/1.15 var(--serif);letter-spacing:-.02em}
+:root[data-style="afterglow"] :is(.skinx-greet,.platehead .triage,.lifehead>h2,
+  .nwtop>h2,.season>h2.szname){
+  font:300 clamp(1.7rem,2.6vw,2.4rem)/1.15 var(--serif);letter-spacing:-.02em;
+  color:var(--ink);text-wrap:balance}
+:root[data-style="afterglow"] .pdtray>h2,:root[data-style="afterglow"] .forecast h3,
+:root[data-style="afterglow"] :is(#queue,#drafts,#connections,#recordings,#newfiles,#people,
+  #attention,#all,#waiting)>h2{
+  font:400 1.35rem/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+:root[data-style="afterglow"] #people>h2{font-size:var(--t-2xl);font-weight:300}
+:root[data-style="afterglow"] .fc-head{font:300 1.5rem/1.25 var(--serif);letter-spacing:-.015em}
+:root[data-style="afterglow"] .coach,:root[data-style="afterglow"] .hero-why{
+  font-family:var(--coach);font-style:italic;color:var(--dim)}
+:root[data-style="afterglow"] .meta{font-size:.76rem;line-height:1.5;color:var(--faint)}
+:root[data-style="afterglow"] .wxline{font:500 .86rem/1.6 var(--sans);color:var(--dim)}
+/* the season's phase in the glance: a phrase lit in ember */
+:root[data-style="afterglow"] .wxline .gl-phase{color:var(--ember)}
+:root[data-style="afterglow"] .skinx-planstamp{display:inline-block;margin:0 12px 8px 0;
+  font:500 .74rem/1 var(--sans);color:var(--faint)}
+
+/* ------------------------------------------------------------- header
+   A glass capsule of tabs; the current one is a lighter pill. */
+:root[data-style="afterglow"] .top{background:color-mix(in oklab,var(--paper) 88%,transparent);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid color-mix(in oklab,var(--line) 60%,transparent)}
+:root[data-style="afterglow"] .brand{font:500 15px/1 var(--serif);letter-spacing:-.01em}
+:root[data-style="afterglow"] .brand b{font-weight:300;color:var(--dim)}
+:root[data-style="afterglow"] .syncstate{font:500 .74rem/1 var(--sans);color:var(--faint);
+  background:none;border:0;box-shadow:none}
+:root[data-style="afterglow"] .skinx-stamp{display:none}
+:root[data-style="afterglow"] .topnav,:root[data-style="afterglow"] nav.appnav{
+  background:var(--em-glass);border:1px solid rgba(255,255,255,.08);border-radius:999px;
+  padding:4px;gap:2px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+:root[data-style="afterglow"] .topnav a,:root[data-style="afterglow"] .appnav a{
+  font:500 13.5px/1 var(--sans);letter-spacing:0;text-transform:none;
+  padding:8px 14px;border:0;border-radius:999px;color:var(--dim);background:none}
+:root[data-style="afterglow"] .topnav a:hover,:root[data-style="afterglow"] .appnav a:hover{
+  color:var(--ink);background:rgba(255,255,255,.05)}
+:root[data-style="afterglow"] .topnav a.on,:root[data-style="afterglow"] .appnav a.on{
+  color:var(--ink);background:var(--em-glass-hi);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 14px -4px rgba(255,255,255,.18)}
+:root[data-style="afterglow"] .navmore>summary{font:500 13.5px/1 var(--sans)}
+/* ✦ Ask is the bar's one primary: a white capsule */
+:root[data-style="afterglow"] .askopen{background:var(--ink);color:var(--em-ondark);border:0;
+  border-radius:999px;font:500 13px/1 var(--sans);letter-spacing:0;padding:9px 14px;
+  box-shadow:none}
+:root[data-style="afterglow"] .askopen:hover{background:#fff}
+:root[data-style="afterglow"] .ghostbtn{background:transparent;border:1px solid var(--em-ring);
+  border-radius:999px;color:var(--ink);font:500 13px/1 var(--sans);letter-spacing:0}
+:root[data-style="afterglow"] .ghostbtn:hover{border-color:var(--ink)}
+:root[data-style="afterglow"] .banner{background:var(--sunken);color:var(--dim);
+  border-bottom:1px solid var(--line)}
+:root[data-style="afterglow"] :is(.vorbbtn,.actopen){background:var(--em-glass);color:var(--ink);
+  border:1px solid rgba(255,255,255,.08);border-radius:999px;box-shadow:none}
+:root[data-style="afterglow"] :is(.vorbbtn,.actopen):hover{background:var(--em-glass-hi)}
+:root[data-style="afterglow"] .vorbring{border-radius:50%}
+
+/* ---------------------------------------------------------- the panels
+   A SECTION is a plain black panel: one shade above the ground, a
+   hairline edge, radius 28px, its title inside at the top left. */
+:root[data-style="afterglow"]{--em-pad:22px 24px 20px}
+:root[data-style="afterglow"] :is(.railcard,.forecast,.hzcard,.offercard,.bscard,.qcard,
+  .daycard,.lifecard,.pdtray,.asker,.recwrap,.routinecard,.dupcard,.pgroup,
+  .finishlines,.sweep,.foryou):not(.trbody *),
+:root[data-style="afterglow"] #attention,:root[data-style="afterglow"] #all,
+:root[data-style="afterglow"] #waiting{
+  background:var(--em-panel);border:1px solid var(--em-hair);border-radius:var(--r-lg);
+  box-shadow:none;padding:var(--em-pad)}
+:root[data-style="afterglow"] :is(.railcard,.forecast,.hzcard,.offercard,.bscard,.qcard,
+  .daycard,.lifecard,.pdtray,.asker,.recwrap,.routinecard,.dupcard,.pgroup,
+  .finishlines,.sweep,.foryou):not(.trbody *)>:first-child,
+:root[data-style="afterglow"] :is(#attention,#all,#waiting)>:first-child{margin-top:0}
+:root[data-style="afterglow"] :is(#attention,#all,#waiting,.finishlines,.sweep,.foryou){
+  margin-top:var(--s4)}
+:root[data-style="afterglow"] .finishlines{margin-bottom:var(--s5)}
+:root[data-style="afterglow"] #people>.pgroup{margin:0 0 var(--s4)}
+:root[data-style="afterglow"] .trbody :is(.pdtray,.mttray,.recwrap,.offercard,.bscard){
+  background:none;border:0;border-radius:0;padding:0}
+:root[data-style="afterglow"] .dupcard:not(.trbody *){border-color:color-mix(in oklab,var(--wait) 40%,var(--em-hair))}
+:root[data-style="afterglow"] .dupcard .eyebrow{color:var(--wait)}
+@media (max-width:640px){
+  :root[data-style="afterglow"]{--em-pad:16px 16px 14px}
+  :root[data-style="afterglow"] :is(.railcard,.forecast,.hzcard,.offercard,.bscard,.qcard,
+    .daycard,.lifecard,.pdtray,.asker,.recwrap,.routinecard,.dupcard,.pgroup,
+    .finishlines,.sweep,.foryou):not(.trbody *),
+  :root[data-style="afterglow"] :is(#attention,#all,#waiting){border-radius:24px}
+}
+/* the late-tasks line is a compact panel of its own: hairline, 28px
+   corners, the panels' left padding */
+:root[data-style="afterglow"] .alsodue{background:var(--em-panel);border:1px solid var(--em-hair);
+  border-radius:var(--r-lg);padding:14px 24px;margin-top:var(--s4);color:var(--dim)}
+@media (max-width:640px){
+  :root[data-style="afterglow"] .alsodue{padding:12px 16px;border-radius:24px}
+}
+/* Quick replies: every reply is the same outline capsule, the arrow inside;
+   the first (a ticked task) keeps its ring inside its capsule */
+:root[data-style="afterglow"] .sweep{column-gap:8px;row-gap:8px}
+:root[data-style="afterglow"] .sweep>ul.tasks{display:contents}
+:root[data-style="afterglow"] .sweep>ul.tasks>li,
+:root[data-style="afterglow"] .sweep .swreply .drow{
+  display:inline-flex;align-items:center;gap:8px;flex:0 1 auto;max-width:100%;
+  min-height:36px;padding:5px 14px;margin:0;box-sizing:border-box;
+  border:1px solid var(--line2);border-radius:999px;background:none;color:var(--ink);
+  font-size:var(--t-sm)}
+:root[data-style="afterglow"] .sweep>ul.tasks>li{padding-left:7px;padding-right:8px}
+/* its ⋯ shows faintly, so the capsule ends on a mark as the others end
+   on their arrow */
+:root[data-style="afterglow"] .sweep>ul.tasks>li .tmenu{opacity:1;color:var(--faint)}
+:root[data-style="afterglow"] .sweep .swreply .drow .dname{color:var(--ink)}
+:root[data-style="afterglow"] .sweep .swreply .drow:hover{background:var(--em-glass)}
+
+/* ROWS: hairline-separated lines on the black; a panel's last row ends on
+   the panel's edge */
+:root[data-style="afterglow"] .row{border-bottom:1px solid var(--line)}
+:root[data-style="afterglow"] :is(#attention,#all,.pgroup) .stack:last-child>:last-child,
+:root[data-style="afterglow"] .finishlines .flchips>:last-child{border-bottom-color:transparent}
+:root[data-style="afterglow"] :is(details.tray,.draft,.draftcard,.qitem,.run,.connrow,.wrules,
+  .stackrow,.pfbigq){
+  background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+:root[data-style="afterglow"] details.tray[open],:root[data-style="afterglow"] .draft[open]{
+  background:color-mix(in oklab,var(--surface) 45%,transparent)}
+:root[data-style="afterglow"] .panel,:root[data-style="afterglow"] .convo{
+  background:var(--em-panel);border:1px solid var(--em-hair);box-shadow:none}
+:root[data-style="afterglow"] :is(.dbody,.wrbody,.msteps,code){background:var(--sunken)}
+:root[data-style="afterglow"] .row .rowname{font-weight:500;color:var(--ink)}
+/* the state dot leads every Plate row, 9px, in its state colour: how she
+   reads a row before its words. Needs you rows have no dot element, so
+   their summary draws one; Ticking over rows grow the page's own .dot. */
+:root[data-style="afterglow"] details.row.calm>summary>.dot{
+  width:9px;height:9px;min-width:9px;border-radius:50%;background:var(--faint);margin:0 12px 0 8px}
+:root[data-style="afterglow"] #attention details.row>summary::before{
+  content:"";flex:none;width:9px;height:9px;border-radius:50%;margin:0 12px 0 8px;
+  background:var(--faint)}
+:root[data-style="afterglow"] #attention details.row:is(.sev-bad,.sev-late)>summary::before{background:var(--bad)}
+:root[data-style="afterglow"] #attention details.row.sev-wait>summary::before{background:var(--wait)}
+:root[data-style="afterglow"] #attention details.row.sev-cold>summary::before{background:var(--cold)}
+:root[data-style="afterglow"] #attention details.row.sev-soon>summary::before{background:var(--terra)}
+/* For you lines: hairline rows on the panel, not grey pills */
+:root[data-style="afterglow"] .foryou .tray,:root[data-style="afterglow"] .foryou .trg-answer,
+:root[data-style="afterglow"] .foryou .trg-send{background:none}
+:root[data-style="afterglow"] .foryou details.tray>summary{background:none;border-radius:0}
+
+/* popovers stay solid */
+:root[data-style="afterglow"] :is(.appanel,.navmenu,.hmorepanel,.findout,.actdrawer,.toast,.morepop){
+  background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-md);
+  box-shadow:0 22px 60px -14px oklch(0 0 0 / .8)}
+
+/* ============================================================ glow tiles
+   Three at most on a screen, each with one job. */
+:root[data-style="afterglow"] :is(.todaywrap,.cdcard):not(.trbody *){
+  border:0;border-radius:var(--r-xl);box-shadow:var(--em-tile-edge),0 30px 60px -40px var(--em-tglow)}
+
+/* the plan: the ember tile */
+:root[data-style="afterglow"] .todaywrap{--em-tglow:oklch(.6 .16 40 / .6);
+  background:var(--em-glow-ember);padding:26px 28px 36px}
+:root[data-font][data-style="afterglow"] .todaywrap{border-radius:var(--r-xl);border-width:0}
+:root[data-style="afterglow"] .todaywrap .todaydoc>p{color:var(--dim)}
+/* below the rule the tile warms: words there are full ink */
+:root[data-style="afterglow"] .todaywrap .todaydoc>hr~*{color:var(--ink)}
+:root[data-style="afterglow"] .todaywrap .plantrace>summary,
+:root[data-style="afterglow"] .todaywrap .plantrace>summary .lcfaint{color:var(--ink)}
+:root[data-style="afterglow"] .todaywrap .plantrace>summary .lcfaint{opacity:.9}
+:root[data-style="afterglow"] .todaywrap .todaydoc>h2{margin-top:26px}
+:root[data-style="afterglow"] .todaywrap .doc hr,:root[data-style="afterglow"] .todaydoc hr{
+  border:0;border-top:1px solid rgba(255,255,255,.12)}
+:root[data-style="afterglow"] .updnudge{background:none;border:0;border-top:1px solid rgba(255,255,255,.12);
+  border-radius:0;box-shadow:none;padding-inline:0}
+:root[data-style="afterglow"] .evwrap{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--r-md);box-shadow:none}
+:root[data-style="afterglow"] .evwrap>.area{font-size:.95rem}
+:root[data-style="afterglow"] .weekstrip>summary{font:500 .86rem/1.4 var(--sans);color:var(--dim);
+  text-transform:none;letter-spacing:0}
+
+/* the three as white capsules; a done one flips to dark glass with a
+   violet check */
+:root[data-style="afterglow"] .todaydoc ul.tasks{display:flex;flex-direction:column;gap:8px;
+  padding:0;margin:10px 0 6px}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li{align-items:center;flex-wrap:wrap;
+  padding:9px 10px 9px 12px;border-radius:24px;background:var(--ink);color:var(--em-ondark);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 20px -12px oklch(0 0 0 / .7)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li .ttext{color:var(--em-ondark);font-weight:500}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li :is(.tnote,.tdue,.tctx,.meta,.twhy){
+  color:oklch(.40 .006 300)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li .test{background:oklch(.90 .006 80);
+  color:oklch(.30 .006 300)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li .box{border-color:oklch(.55 .006 300);
+  background:transparent}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li .tws{background:transparent;
+  border:1px solid oklch(.72 .006 300);color:oklch(.30 .006 300)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li :is(.tstart,.tmenu){color:oklch(.38 .006 300);opacity:1}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li:not(.done) .tstart{color:oklch(.44 .14 38)}
+/* the page steps the ✦ back in the evening; on white it still keeps 4.5:1 */
+:root[data-style="afterglow"] body[data-eve] .todaydoc ul.tasks>li:not(.done) .tstart{
+  color:oklch(.30 .10 36);opacity:.8}
+/* the line under a task (why it is here) */
+:root[data-style="afterglow"] .todaydoc ul.tasks>li:not(.done) .subitems,
+:root[data-style="afterglow"] .todaydoc ul.tasks>li:not(.done) .subitems li{color:oklch(.42 .006 300)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li :is(.mini,.act){color:var(--em-ondark);
+  border-color:oklch(.70 .006 300);background:transparent}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li :is(.mini,.act):hover{
+  background:oklch(.90 .006 80);border-color:var(--em-ondark)}
+/* inside the white capsule the accent is near-black: a link or a primary
+   in the page's near-white would vanish into it */
+:root[data-style="afterglow"] .todaydoc ul.tasks>li:not(.done) a{color:var(--em-ondark);
+  text-decoration-color:oklch(.55 .15 38)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li:not(.done) :is(.primary,.mini.go,.act.send,.evact[data-evact="carry"]){
+  background:var(--em-ondark);border-color:var(--em-ondark);color:var(--ink)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li:not(.done) :is(.primary,.mini.go,.act.send,.evact[data-evact="carry"]):hover:not(:disabled){
+  background:oklch(.28 .006 300);border-color:oklch(.28 .006 300);color:var(--ink)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li.done{background:rgba(10,10,12,.55);
+  color:var(--dim);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:1}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li.done .ttext{color:var(--dim)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li .box:is(.done,[aria-pressed="true"]){
+  background:var(--violet);border-color:var(--violet);color:#fff}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li.done :is(.tnote,.tdue,.tctx,.meta,.twhy,.tstart,.tmenu){
+  color:var(--faint)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li.done :is(.mini,.act,.tws){color:var(--dim);
+  border-color:var(--em-ring)}
+:root[data-style="afterglow"] .todaydoc ul.tasks>li.done .test{background:rgba(255,255,255,.1);color:var(--dim)}
+
+/* a countdown: the violet tile, its days as big light numerals */
+:root[data-style="afterglow"] section.railcard.cdcard:not(.trbody *){--em-tglow:oklch(.55 .18 290 / .6);
+  background:var(--em-glow-violet);border:0;padding:22px 24px 30px}
+:root[data-style="afterglow"] .cdcard .cdrow{display:grid;grid-template-columns:5.2rem 1fr;
+  column-gap:12px;align-items:baseline;margin:0;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,.08)}
+:root[data-style="afterglow"] .cdcard .cdrow:last-child{border-bottom:0}
+:root[data-style="afterglow"] .cdcard .cdn{grid-row:1/3;font:300 1.55rem/1 var(--em-num);
+  letter-spacing:-.02em;color:var(--ink);min-width:4.2ch}
+:root[data-style="afterglow"] .cdcard .cdrow:first-of-type{grid-template-columns:auto 1fr;padding-bottom:14px}
+:root[data-style="afterglow"] .cdcard .cdrow:first-of-type .cdn{font-size:2.6rem}
+:root[data-style="afterglow"] .cdcard .cdlab{grid-column:2;align-self:end;color:var(--ink);font-weight:500}
+:root[data-style="afterglow"] .cdcard .cddate{grid-column:2;font-size:.74rem;color:var(--dim)}
+
+/* the day so far: a plain panel since 20 Dec. Green beside the ember plan
+   made two lit tiles on Today's first screen, and the plan is the one
+   thing that should glow there. */
+:root[data-style="afterglow"] .daycard .dayd dt{color:var(--dim);font-size:.76rem}
+:root[data-style="afterglow"] .daycard .dayd dd{color:var(--ink)}
+:root[data-style="afterglow"] .daycard :is(.dayfoot,.coach,p){color:var(--dim)}
+:root[data-style="afterglow"] .daycard .frow{border-bottom-color:rgba(255,255,255,.08)}
+:root[data-style="afterglow"] .daycard .frow :is(.fwhen,.fago,span:last-child){color:var(--dim)}
+:root[data-style="afterglow"] .daycard .fr2{border-top-color:rgba(255,255,255,.12)}
+
+/* one low glow on each other tab's lead card, lit from the bottom edge
+   like the plan. Under the hood stays plain. Inside a glow the faint
+   grey steps up and hairlines turn to white alpha, so words keep 4.5:1
+   where the colour is brightest. */
+:root[data-style="afterglow"] :is(section.hzcard,div#pneeds.pgroup,section.lifecard.lc-season,
+  section.pdtray.jbmoves,.weekv section.forecast,section.forecast,
+  .newsv .nrbox:not(.nwgloss)):not(.trbody *){
+  --faint:oklch(.80 .008 80);--line:rgba(255,255,255,.10);--em-hair:rgba(255,255,255,.10);
+  border:0;border-radius:var(--r-xl);padding-bottom:34px;
+  box-shadow:var(--em-tile-edge),0 30px 60px -40px var(--em-tglow)}
+:root[data-style="afterglow"] :is(section.hzcard,section.lifecard.lc-season,.newsv .nrbox:not(.nwgloss)):not(.trbody *){
+  --em-tglow:oklch(.55 .18 290 / .5);background:var(--em-lo-violet)}
+:root[data-style="afterglow"] :is(div#pneeds.pgroup,section.forecast):not(.trbody *){
+  --em-tglow:oklch(.6 .16 40 / .5);background:var(--em-lo-ember)}
+:root[data-style="afterglow"] section.pdtray.jbmoves:not(.trbody *){
+  --em-tglow:oklch(.5 .1 155 / .5);background:var(--em-lo-leaf)}
+
+/* ------------------------------------------------------------- buttons
+   Secondary: an outline capsule, white words. Primary: a solid white
+   capsule, near-black words. */
+:root[data-style="afterglow"] :is(.act,.mini,.jobbtn,.cchip,.tickfoldbtn,.qcont,.addbutton,.szouta){
+  background:transparent;border:1px solid var(--em-ring);border-radius:999px;box-shadow:none;
+  color:var(--ink);font:500 13px/1.1 var(--sans);letter-spacing:0;text-transform:none}
+:root[data-style="afterglow"] :is(.act,.mini,.jobbtn,.cchip,.tickfoldbtn,.qcont,.addbutton,.szouta):hover:not(:disabled){
+  border-color:var(--ink);background:rgba(255,255,255,.05);color:var(--ink)}
+:root[data-style="afterglow"] :is(.act,.mini):disabled{color:var(--faint)}
+:root[data-style="afterglow"] :is(.act,.mini):active{transform:none}
+:root[data-style="afterglow"] .mini[data-jdrop]{color:var(--dim)}
+:root[data-style="afterglow"] :is(.act,.mini):is(.on,[aria-pressed="true"],[aria-selected="true"]){
+  background:var(--em-glass-hi);border-color:var(--line2);color:var(--ink)}
+:root[data-style="afterglow"] :is(.primary,.act.send,.mini.go,.dumpstart,.evact[data-evact="carry"],
+  .szstart>.mini),
+:root[data-style="afterglow"] :is(#jbcompadd,#nwaddbtn,#szaddbtn,#kaddbtn){
+  background:var(--ink);border:1px solid var(--ink);border-radius:999px;color:var(--em-ondark);
+  font-weight:500}
+:root[data-style="afterglow"] :is(.primary,.act.send,.mini.go,.dumpstart,.evact[data-evact="carry"],
+  .szstart>.mini):hover:not(:disabled),
+:root[data-style="afterglow"] :is(#jbcompadd,#nwaddbtn,#szaddbtn,#kaddbtn):hover:not(:disabled){
+  background:#fff;border-color:#fff;color:var(--em-ondark)}
+:root[data-style="afterglow"] .act.justdone,:root[data-style="afterglow"] .act.wsdone{color:var(--ok)}
+:root[data-style="afterglow"] .jobbtn{border-radius:var(--r-md)}
+:root[data-style="afterglow"] .vpick .aplabel{font:500 .86rem/1.4 var(--sans);letter-spacing:0;
+  text-transform:none;color:var(--dim)}
+:root[data-style="afterglow"] .tile{border:1px solid var(--em-hair);border-radius:999px;
+  background:var(--em-panel);color:var(--dim)}
+:root[data-font][data-style="afterglow"] .tile{border-radius:999px}
+:root[data-style="afterglow"] .tile b{font:400 1rem/1 var(--em-num);color:var(--ink)}
+:root[data-style="afterglow"] .tile:hover:not([disabled]){border-color:var(--em-ring)}
+:root[data-style="afterglow"] .tile.active{background:var(--ink);border-color:var(--ink);color:var(--em-ondark)}
+:root[data-style="afterglow"] .tile.active b{color:var(--em-ondark)}
+:root[data-style="afterglow"] .tstart,:root[data-style="afterglow"] .hzstart{color:var(--ember)}
+:root[data-style="afterglow"] .ballpill{border-radius:999px}
+:root[data-style="afterglow"] :is(.stchip,.palchip){border-radius:var(--r-md)}
+:root[data-style="afterglow"] :is(.stchip,.palchip).on{border-color:var(--ink);
+  background:var(--em-glass-hi)}
+
+/* inputs: a sunken well, an ember ring when focused */
+:root[data-style="afterglow"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-style="afterglow"] textarea,:root[data-style="afterglow"] select{
+  background-color:var(--sunken);color:var(--ink);
+  border:1px solid oklch(.42 .006 300);border-radius:var(--r-sm)}
+:root[data-style="afterglow"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-style="afterglow"] select{border-radius:999px}
+:root[data-style="afterglow"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select):focus{
+  border-color:var(--ember);outline:none;box-shadow:0 0 0 3px oklch(.72 .17 42 / .22)}
+
+/* ------------------------------------------------- ticks: ring or disc
+   Empty is a 1.5px grey ring; done is a violet disc with a white check.
+   Violet is none of the five state colours, so a tick never reads as one. */
+:root[data-style="afterglow"] .box{border:1.5px solid var(--em-ring);border-radius:50%;
+  background:transparent}
+:root[data-font][data-style="afterglow"] .box{border-radius:50%;border-width:1.5px;transform:none}
+:root[data-style="afterglow"] button.box:hover{border-color:var(--ink)}
+:root[data-style="afterglow"] .box.done,:root[data-style="afterglow"] button.tick[aria-pressed="true"]{
+  background:var(--violet);border-color:var(--violet);color:#fff}
+:root[data-font][data-style="afterglow"] .box.done{transform:none}
+:root[data-style="afterglow"] .h2tick{border:1.5px solid var(--em-ring);border-radius:50%}
+:root[data-style="afterglow"] .habit2.done .h2tick{background:var(--violet);border-color:var(--violet);
+  color:#fff}
+:root[data-style="afterglow"] ul.tasks li.done{opacity:1}
+:root[data-style="afterglow"] .h2count{font:300 1.15rem/1 var(--em-num);color:var(--ink)}
+
+/* ------------------------------------------------------- the heat grid
+   Small multiples are rounded squares: white done, ember partial,
+   a dark cell empty. */
+:root[data-style="afterglow"] .hdots{gap:3px}
+:root[data-style="afterglow"] .hdots i{width:11px;height:11px;border-radius:3px;background:var(--em-cell)}
+:root[data-style="afterglow"] .hdots i.on{background:var(--ink)}
+:root[data-style="afterglow"] .hdots i.today{outline:1.5px solid var(--ember);outline-offset:1.5px}
+:root[data-style="afterglow"] .lhdays{gap:3px}
+:root[data-style="afterglow"] .lhdays i{border-radius:4px;background:var(--em-cell)}
+:root[data-style="afterglow"] .lhdays i.on{background:var(--ink)}
+:root[data-style="afterglow"] .lhdays i.part{background:var(--ember)}
+:root[data-style="afterglow"] .lhdays i.future{background:radial-gradient(circle,var(--em-cell) 3px,transparent 3.5px)}
+:root[data-style="afterglow"] .lhdays i.today{outline-color:var(--ember)}
+:root[data-style="afterglow"] .h2spare i{border-radius:3px;background:var(--ember)}
+:root[data-style="afterglow"] .h2spare i.used{background:var(--em-cell)}
+/* gauges: a dark track of cells, filled ember */
+:root[data-style="afterglow"] main .bar{height:8px;border-radius:3px;border:0;
+  background:repeating-linear-gradient(90deg,var(--em-cell) 0 8px,transparent 8px 10px)}
+:root[data-style="afterglow"] main .bar>i{border-radius:3px;
+  background:repeating-linear-gradient(90deg,var(--ember) 0 8px,transparent 8px 10px)}
+:root[data-style="afterglow"] .wbar i,:root[data-style="afterglow"] .rsvpbar i{background:var(--ember)}
+
+/* ------------------------------------------------------- finish lines */
+:root[data-style="afterglow"] .flchip{background:none;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;box-shadow:none;color:var(--dim)}
+:root[data-style="afterglow"] .flchip b{font-weight:500;color:var(--ink)}
+:root[data-style="afterglow"] .flchip i.fllate{color:var(--bad)}
+
+/* -------------------------------------------- the plan meter (Claude use)
+   Big light numeral, small grey unit, a cell track. */
+:root[data-style="afterglow"] .pmnum{font:300 2.6rem/.9 var(--em-num);letter-spacing:-.02em;color:var(--ink)}
+:root[data-style="afterglow"] .pmunit{font:500 .78rem/1 var(--sans);color:var(--faint)}
+:root[data-style="afterglow"] .pmhead{font:500 1.05rem/1.3 var(--sans);color:var(--ink)}
+:root[data-style="afterglow"] .pmfoot{font:400 .76rem/1.5 var(--sans);color:var(--faint)}
+:root[data-style="afterglow"] .planmeter .pmbar{border-radius:3px;background:var(--em-cell)}
+:root[data-style="afterglow"] .planmeter .pmbar:not(.wait):not(.bad) i{background:var(--ember)}
+
+/* ------------------------------------------------------ floating chrome */
+:root[data-style="afterglow"] .fab{background:var(--ink);color:var(--em-ondark);border:0;
+  box-shadow:0 10px 30px -10px oklch(0 0 0 / .9)}
+:root[data-style="afterglow"] :is(.fabstack,.hacts)>.btour-btn{background:var(--em-glass);
+  border:1px solid rgba(255,255,255,.08);color:var(--dim);box-shadow:none;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+:root[data-style="afterglow"] .runbar{background:var(--em-glass);border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+/* the phone's tab bar: a capsule floating above the bottom edge, only the
+   current tab lit. Nearly opaque: a see-through bar let the page's words
+   run under its labels (17 Dec). */
+@media (max-width:760px){
+  :root[data-style="afterglow"] .tabbar{left:10px;right:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom));padding:5px;gap:2px;
+    background:oklch(.20 .005 300);border:1px solid rgba(255,255,255,.08);
+    border-radius:999px;
+    /* lit from below like the tiles: an ember edge along its foot and a
+       warm halo around it; the bar itself stays solid */
+    box-shadow:inset 0 -1.5px 0 oklch(.74 .15 45 / .7),0 0 0 1px oklch(.60 .15 40 / .30),
+      0 8px 38px -4px oklch(.62 .17 42 / .6),0 14px 40px -12px oklch(0 0 0 / .9);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  :root[data-style="afterglow"] .tabbar :is(a,button.tabmore){border-radius:999px;
+    font:500 10.5px/1 var(--sans);padding:7px 2px 6px;color:var(--faint)}
+  :root[data-style="afterglow"] .tabbar a.on{color:var(--ink);background:var(--em-glass-hi);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 16px -4px rgba(255,255,255,.22)}
+  :root[data-style="afterglow"] .todaywrap{padding:20px 16px 28px}
+  :root[data-style="afterglow"] .todaydoc ul.tasks>li{border-radius:20px}
+  /* the phone's signature: a low ember haze rising from the bottom of the
+     screen, around the tab bar. It sits over the content in screen blend,
+     so it only warms the dark (a white capsule stays white) and never
+     takes a tap; the bar stays solid above it. */
+  :root[data-style="afterglow"] body::after{content:"";position:fixed;left:0;right:0;bottom:0;
+    height:300px;pointer-events:none;z-index:39;mix-blend-mode:screen;
+    background:radial-gradient(110% 100% at 50% 100%,oklch(.58 .17 40 / .75),oklch(.50 .15 40 / .30) 23%,oklch(.45 .14 38 / .16) 50%,transparent 85%)}
+  /* "How did today go?": the button goes under the words, which keep the
+     full width */
+  :root[data-style="afterglow"] .todaydoc .evwrap{grid-template-columns:1fr}
+  :root[data-style="afterglow"] .todaydoc .evwrap .evjournal{grid-column:1;grid-row:auto;
+    justify-self:start;margin:12px 0 0}
+}
+
+/* ------------------------------------------------- the talk: warm blur
+   The one soft blob on the page: behind the voice panel's words. */
+:root[data-style="afterglow"] #vpanel{border:1px solid rgba(255,255,255,.08);border-radius:var(--r-xl);
+  background:
+    radial-gradient(60% 55% at 50% 100%,oklch(.62 .16 42 / .55),transparent 70%),
+    radial-gradient(40% 35% at 30% 85%,oklch(.55 .15 35 / .35),transparent 70%),
+    oklch(.17 .006 300 / .92);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+
+/* ------------------------------------------------ rooms, map, the others */
+:root[data-style="afterglow"] :is(.wing,.room,.zone){background:var(--em-panel);border-color:var(--em-hair)}
+:root[data-style="afterglow"] :is(.wing h2,.rhead h1){font-weight:300}
+:root[data-style="afterglow"] :is(.mapbar,.agentbar,.keycard,.mdlg){background:var(--surface);
+  border:1px solid var(--line2);box-shadow:none}

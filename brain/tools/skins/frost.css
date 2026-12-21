@@ -1,0 +1,405 @@
+/* FROST: full skin. Baked only when data-style="frost".
+   Frosted glass under a pale blue sky: one sans (Figtree) at light weights,
+   white capsules for rows, big glass cards for sections, navy only for the
+   chosen state and the main action. Light in both themes (the preview block
+   in skins.py pins the base tokens). Every rule is scoped
+   :root[data-style="frost"] because the skins load BEFORE page.css and win
+   only on specificity. Spec: design/skins/FROST.md */
+
+:root[data-style="frost"]{
+  --fr-glass:rgba(255,255,255,.78);
+  --fr-glass2:rgba(255,255,255,.9);
+  --fr-edge:rgba(255,255,255,.85);
+  --fr-hi:inset 0 1px 0 rgba(255,255,255,.95);
+  --fr-sh:0 10px 30px -14px oklch(45% .06 250 / .28);
+  --fr-sh-sm:0 6px 18px -12px oklch(45% .06 250 / .3);
+  --fr-navy:linear-gradient(180deg,#3b5179 0%,#1e2c44 100%);
+  --fr-navy-sh:inset 0 1px 0 rgba(255,255,255,.3),0 7px 16px -8px #1e2c44;
+  --fr-sky:#dbe9f6;
+  --fr-wash:linear-gradient(135deg,rgba(255,255,255,.92) 0%,rgba(240,246,251,.9) 50%,rgba(214,230,246,.92) 100%);
+  --fr-pill:oklch(95.3% .012 250);
+  --fr-micro:600 .66rem/1.5 var(--sans);
+}
+:root[data-style="frost"][data-theme="dark"],
+:root[data-style="frost"][data-theme="light"]{color-scheme:light}
+
+/* ---------------------------------------------------------- the sky */
+/* The signature: a clear sky blue that runs about two thirds of the first
+   screen, two soft white cloud glows in it, then fades into the pale base.
+   Fixed on desktop so the cards scroll over it. */
+:root[data-style="frost"] body{
+  background:
+    radial-gradient(ellipse 620px 230px at 80% 150px,rgba(255,255,255,.62),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 560px 210px at 14% 330px,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#6fa9e8 0,#8fbdee 130px,#b5d4f3 300px,#dbe9f7 460px,#f4f7fa 620px),
+    var(--paper);
+  background-repeat:no-repeat;
+  background-size:100% 620px,100% 620px,100% 620px,auto;
+  background-attachment:scroll,scroll,scroll,scroll;
+  color:var(--ink);font-family:var(--sans);font-weight:400}
+@media (min-width:761px){
+  :root[data-style="frost"] body{background-attachment:fixed,fixed,fixed,scroll}
+}
+
+/* ---------------------------------------------------------- type */
+:root[data-style="frost"] h1,:root[data-style="frost"] h2{font-weight:300;letter-spacing:-.01em}
+:root[data-style="frost"] .brand{font:300 1.15rem/1 var(--serif);letter-spacing:0}
+:root[data-style="frost"] .brand b{font-weight:600}
+:root[data-style="frost"] .hero h1{font:300 clamp(2.2rem,4vw,3.2rem)/1.08 var(--serif);
+  letter-spacing:-.02em;color:var(--ink)}
+:root[data-style="frost"] .todaywrap .doc h1,
+:root[data-style="frost"] .todaydoc>h1{font:300 clamp(1.7rem,2.6vw,2.2rem)/1.2 var(--serif);
+  letter-spacing:-.015em;color:var(--ink)}
+:root[data-style="frost"] .platehead .triage,
+:root[data-style="frost"] .psub,
+:root[data-style="frost"] .lifehead>h2,
+:root[data-style="frost"] .nwtop>h2,
+:root[data-style="frost"] .season>h2.szname{font:300 clamp(1.5rem,2.4vw,2rem)/1.25 var(--serif);
+  letter-spacing:-.015em;color:var(--ink)}
+:root[data-style="frost"] .rowname{font-weight:500;font-size:.92rem;color:var(--ink)}
+:root[data-style="frost"] .calm .rowname{font-weight:500;font-size:.88rem}
+:root[data-style="frost"] .rowwhy,:root[data-style="frost"] .meta{font-size:.78rem}
+:root[data-style="frost"] .meta{color:var(--dim);font-weight:500}
+:root[data-style="frost"] strong,:root[data-style="frost"] b{font-weight:600}
+
+/* TWO KINDS OF LABEL. (a) micro-labels: small caps, wide tracking, inside
+   the section's card. (b) group labels: plain sentence case, under it. */
+:root[data-style="frost"] .eyebrow,
+:root[data-style="frost"] h3.area,
+:root[data-style="frost"] .todaydoc h2,
+:root[data-style="frost"] .doc h2,
+:root[data-style="frost"] .aplabel,
+:root[data-style="frost"] :is(#attention,#all,#waiting)>h2{
+  font:var(--fr-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  margin:0 0 12px}
+/* News opens on its eyebrow, and the rule above zeroed the 24px page.css
+   gives it under the header, so it sat flush (21 Dec). */
+:root[data-style="frost"] .newsv>.eyebrow:first-child{margin-top:var(--s5)}
+:root[data-style="frost"] :is(#attention,#all,#waiting)>h2{display:flex;align-items:center;gap:12px}
+:root[data-style="frost"] :is(.agroup>h3.area,.stack>h3.area,#attention>h3.area,
+  .pdtray>h3.area:not(:first-child)){
+  font:500 .85rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);
+  margin:22px 4px 8px}
+:root[data-style="frost"] :is(#attention>h2+h3.area,.stack>h3.area:first-child,
+  .agroup:first-of-type>h3.area){margin-top:4px}
+:root[data-style="frost"] .reffresh,:root[data-style="frost"] .csub{
+  text-transform:none;letter-spacing:0;font-weight:500}
+
+/* The coaching voice stays Newsreader italic (hard rule). The page sets its
+   notes in var(--serif) italic, which is Figtree here, so each is put back. */
+:root[data-style="frost"] .coach,
+:root[data-style="frost"] :is(.snfoot,.palnote,.tiernote,.hero-why,.hero-matters,
+  .intspark,.hnote,.matters,.tnote,.doc blockquote,.rvempty,.qfiled,.draftnote,
+  .mshelp,.wrnote,.revnote,.ramblehint,.dnote,.dunbar,.hznone,.weekline,.phint,
+  .pwait,.pwherenote,.pdonewhy,.segwhat,.tdtitle,.dayfoot,.offerfoot){
+  font-family:var(--coach);font-style:italic}
+:root[data-style="frost"] .coach{color:var(--dim)}
+:root[data-style="frost"] .updnudge>span{font-family:var(--coach);font-style:italic}
+
+/* ---------------------------------------------------------- header */
+/* desktop: the header is one frosted capsule floating on the sky; the
+   chosen tab is a navy capsule with white caps */
+@media (min-width:761px){
+  :root[data-style="frost"] .top{
+    top:10px;margin:10px 18px 0;padding:7px 12px 7px 18px;border-radius:999px;
+    background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.95);
+    -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+    box-shadow:var(--fr-hi),0 12px 32px -14px oklch(45% .12 250 / .4)}
+  :root[data-style="frost"] .topnav a{
+    font:600 .66rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+    padding:10px 15px;border-radius:999px;color:var(--dim)}
+  :root[data-style="frost"] .topnav a:hover{background:var(--fr-sky);color:var(--ink)}
+  :root[data-style="frost"] .topnav a.on{background:var(--fr-navy);color:#fff;
+    box-shadow:var(--fr-navy-sh)}
+}
+:root[data-style="frost"] .syncstate{color:var(--dim);border-radius:999px}
+:root[data-style="frost"] .syncstate:hover{background:var(--fr-pill)}
+:root[data-style="frost"] .ghostbtn,
+:root[data-style="frost"] .hacts>button:not(.btour-btn):not(.askopen),
+:root[data-style="frost"] .askopen{
+  border-radius:999px;font:500 .8rem/1 var(--sans)}
+:root[data-style="frost"] .ghostbtn{background:var(--fr-glass2);border:1px solid var(--line2);
+  color:var(--ink)}
+:root[data-style="frost"] .askopen{background:var(--fr-navy);color:#fff;border:0;
+  box-shadow:var(--fr-navy-sh);padding:9px 16px}
+:root[data-style="frost"] .askopen:hover{filter:brightness(1.12)}
+:root[data-style="frost"] .findwrap input{background:rgba(255,255,255,.9);border-color:var(--fr-edge);
+  box-shadow:var(--fr-sh-sm)}
+:root[data-style="frost"] .findwrap input:focus,
+:root[data-style="frost"] .findwrap input:not(:placeholder-shown){
+  border-color:transparent;box-shadow:0 0 0 2px oklch(33% .065 260 / .35)}
+
+/* ---------------------------------------------------------- glass cards */
+/* A SECTION is one frosted glass card, its caps micro-label inside at the top. */
+:root[data-style="frost"] :is(.railcard,.forecast,.hzcard,.offercard,.bscard,.qcard,
+  .daycard,.lifecard,.pdtray,.asker,.recwrap,.routinecard,.dupcard,.pgroup,
+  .finishlines,.alsodue,.sweep,.foryou,.panel,.todaywrap,.hero,.draftcard):not(.trbody *),
+:root[data-style="frost"] :is(#attention,#all,#waiting){
+  background:var(--fr-glass);border:1px solid var(--fr-edge);border-radius:var(--r-xl);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:var(--fr-hi),var(--fr-sh);padding:20px 22px 18px}
+/* the bigger answer-style cards take the wash, white to pale sky toward the
+   bottom right */
+:root[data-style="frost"] :is(.todaywrap,.hero,.offercard,.hzcard,.qcard,.daycard,
+  .forecast):not(.trbody *){background:var(--fr-wash)}
+:root[data-style="frost"] :is(.railcard,.forecast,.hzcard,.offercard,.bscard,.qcard,
+  .daycard,.lifecard,.pdtray,.asker,.recwrap,.routinecard,.dupcard,.pgroup,
+  .finishlines,.alsodue,.sweep,.foryou,.panel,.todaywrap,.hero,.draftcard):not(.trbody *)>:first-child,
+:root[data-style="frost"] :is(#attention,#all,#waiting)>:first-child{margin-top:0}
+:root[data-style="frost"] :is(#attention,#all,#waiting,.finishlines){margin-top:var(--s4)}
+:root[data-style="frost"] .todaywrap{padding:24px 26px 20px}
+:root[data-style="frost"] .dupcard:not(.trbody *){
+  border-color:color-mix(in oklab,var(--wait) 35%,var(--fr-edge))}
+@media (max-width:640px){
+  :root[data-style="frost"] :is(.railcard,.forecast,.hzcard,.offercard,.bscard,.qcard,
+    .daycard,.lifecard,.pdtray,.asker,.recwrap,.routinecard,.dupcard,.pgroup,
+    .finishlines,.alsodue,.sweep,.foryou,.panel,.hero,.draftcard):not(.trbody *),
+  :root[data-style="frost"] :is(#attention,#all,#waiting){padding:16px 14px 14px}
+  :root[data-style="frost"] .todaywrap{padding:18px 14px 16px}
+}
+/* sentences set on the bare sky get a capsule of their own, so the sky never
+   carries small grey text */
+:root[data-style="frost"] .wxline{display:flex;width:fit-content;max-width:100%;
+  padding:8px 16px;border-radius:26px;background:var(--fr-glass);border:1px solid var(--fr-edge);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--fr-sh-sm);
+  color:var(--ink)}
+:root[data-style="frost"] .evwrap{background:oklch(95% .014 250 / .8);border:0;
+  border-radius:var(--r-md);box-shadow:none}
+:root[data-style="frost"] .platehead{margin-top:var(--s5)}
+:root[data-style="frost"] .platehead .eyebrow,
+:root[data-style="frost"] .platehead .coach{color:var(--ink)}
+
+/* ---------------------------------------------------------- rows */
+/* A ROW is its own white capsule, with a gap between, not a hairline list. */
+:root[data-style="frost"] .stack{gap:7px}
+:root[data-style="frost"] .row{background:var(--fr-glass2);border:1px solid var(--fr-edge);
+  border-bottom:1px solid var(--fr-edge);border-radius:26px;box-shadow:var(--fr-hi),var(--fr-sh-sm);
+  margin:0 0 7px}
+:root[data-style="frost"] .stack>.row{margin:0}
+:root[data-style="frost"] .row summary{padding:10px 16px 10px 12px;border-radius:26px;gap:12px;
+  min-height:52px}
+:root[data-style="frost"] .row summary:hover{background:var(--fr-sky)}
+:root[data-style="frost"] .row[open]{border-radius:26px;margin:0;padding:0;
+  box-shadow:var(--fr-hi),var(--shadow-lift)}
+:root[data-style="frost"] .row[open]+.row{border-top:1px solid var(--fr-edge)}
+:root[data-style="frost"] .row[open]>summary:hover{background:transparent}
+:root[data-style="frost"] .rowbody{padding:2px 18px 14px 54px}
+:root[data-style="frost"] .quiet .rowbody{padding-left:48px}
+:root[data-style="frost"] .calm summary{padding:8px 16px 8px 12px;min-height:46px}
+/* the leading disc: a sunken round tick, the state colour in the mark */
+:root[data-style="frost"] #attention .row>summary::before{content:"";flex:none;
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle,var(--line2) 0 4px,transparent 4.5px),var(--sunken);
+  box-shadow:inset 0 1px 2px oklch(45% .06 250 / .16)}
+:root[data-style="frost"] #attention .row.sev-bad>summary::before,
+:root[data-style="frost"] #attention .row.sev-late>summary::before{
+  background:radial-gradient(circle,var(--bad) 0 4.5px,transparent 5px),var(--sunken)}
+:root[data-style="frost"] #attention .row.sev-wait>summary::before{
+  background:radial-gradient(circle,var(--wait) 0 4.5px,transparent 5px),var(--sunken)}
+:root[data-style="frost"] #attention .row.sev-cold>summary::before{
+  background:radial-gradient(circle,var(--cold) 0 4.5px,transparent 5px),var(--sunken)}
+:root[data-style="frost"] #attention .row.sev-soon>summary::before{
+  background:radial-gradient(circle,var(--terra) 0 4.5px,transparent 5px),var(--sunken)}
+:root[data-style="frost"] .row summary>.dot{width:30px;height:30px;min-width:30px;margin:0;
+  border-radius:50%;background:radial-gradient(circle,var(--line2) 0 4px,transparent 4.5px),var(--sunken);
+  box-shadow:inset 0 1px 2px oklch(45% .06 250 / .16)}
+/* the finish lines: each a capsule too */
+:root[data-style="frost"] .flchips{border-top:0;display:flex;flex-direction:column;gap:7px}
+:root[data-style="frost"] .flchip{background:var(--fr-glass2);border:1px solid var(--fr-edge);
+  border-radius:24px;padding:10px 18px;box-shadow:var(--fr-hi),var(--fr-sh-sm);align-items:center}
+:root[data-style="frost"] .flchip:hover{background:var(--fr-sky)}
+/* School and Jobs: a card's title is the caps micro-label, each line a capsule */
+:root[data-style="frost"] .pdtray>h2:first-child{font:var(--fr-micro);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+:root[data-style="frost"] .mtrow{background:var(--fr-glass2);border:1px solid var(--fr-edge);
+  border-radius:24px;padding:10px 16px;margin:0 0 7px;align-items:center;
+  box-shadow:var(--fr-hi),var(--fr-sh-sm)}
+/* For-you lines */
+:root[data-style="frost"] details.tray{background:var(--fr-glass2);border:1px solid var(--fr-edge);
+  border-radius:24px;box-shadow:var(--fr-hi),var(--fr-sh-sm);margin:0 0 7px}
+:root[data-style="frost"] details.tray>summary{padding:12px 18px;border-radius:24px}
+:root[data-style="frost"] details.tray>summary:hover{background:var(--fr-sky)}
+:root[data-style="frost"] details.tray[open]>summary{border-bottom:1px solid var(--line)}
+:root[data-style="frost"] .trgroup{font:500 .85rem/1.2 var(--sans);letter-spacing:0;
+  text-transform:none;color:var(--ink);margin:16px 4px 8px}
+:root[data-style="frost"] .trk{font:var(--fr-micro);letter-spacing:.12em;color:var(--dim)}
+:root[data-style="frost"] .stackrow,:root[data-style="frost"] .pfbigq{
+  background:var(--fr-glass2);border-radius:24px}
+
+/* Quick replies: the task line and every reply are the same capsule, wrapping
+   with an even gap */
+:root[data-style="frost"] .sweep{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+:root[data-style="frost"] .sweep>*{flex:0 0 auto}
+:root[data-style="frost"] .sweep>h3.area{flex:0 0 100%;margin-bottom:4px}
+:root[data-style="frost"] .sweep>ul.tasks,
+:root[data-style="frost"] .sweep .swreply{display:contents}
+:root[data-style="frost"] .sweep>ul.tasks>li,
+:root[data-style="frost"] .sweep .swreply .drow{
+  background:var(--fr-glass2);border:1px solid var(--fr-edge);border-radius:999px;
+  box-shadow:var(--fr-hi),var(--fr-sh-sm);padding:7px 16px;margin:0;gap:8px;
+  align-items:center;max-width:100%;font-size:.88rem}
+:root[data-style="frost"] .sweep .swreply .drow:hover{background:var(--fr-sky)}
+
+/* ---------------------------------------------------------- chips */
+/* Nested neutral capsules; the colour lives in the dot, not the fill. */
+:root[data-style="frost"] .tcount,
+:root[data-style="frost"] .v,
+:root[data-style="frost"] .ballpill{
+  display:inline-flex;align-items:center;gap:6px;background:var(--fr-pill);color:var(--dim);
+  font:var(--fr-micro);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:7px 12px;border-radius:999px;box-shadow:inset 0 1px 1px oklch(45% .06 250 / .08)}
+:root[data-style="frost"] :is(.v,.ballpill)::before{content:"";flex:none;width:7px;height:7px;
+  border-radius:50%;background:var(--faint)}
+:root[data-style="frost"] :is(.v-mine,.ballpill.mine)::before{background:var(--cold)}
+:root[data-style="frost"] :is(.v-ok)::before{background:var(--ok)}
+:root[data-style="frost"] :is(.v-wait,.ballpill.theirs)::before{background:var(--wait)}
+:root[data-style="frost"] .v-bad::before{background:var(--bad)}
+:root[data-style="frost"] :is(.v-mine,.v-ok,.v-wait,.v-bad,.ballpill.mine,.ballpill.theirs){
+  background:var(--fr-pill);color:var(--dim)}
+:root[data-style="frost"] .v-bad{color:var(--bad)}
+:root[data-style="frost"] .flchip i{font-weight:600}
+
+/* ---------------------------------------------------------- tasks */
+:root[data-style="frost"] ul.tasks li{background:var(--fr-glass2);border:1px solid var(--fr-edge);
+  border-radius:24px;box-shadow:var(--fr-hi),var(--fr-sh-sm);padding:10px 14px;margin:0 0 7px}
+:root[data-style="frost"] ul.tasks li ul li{background:none;border:0;box-shadow:none;
+  padding:3px 0;margin:0;border-radius:0}
+:root[data-style="frost"] .box{width:26px;height:26px;min-width:26px;border:0;border-radius:50%;
+  background:var(--sunken);box-shadow:inset 0 1px 2px oklch(45% .06 250 / .18);
+  margin-top:0;color:#fff}
+:root[data-style="frost"] button.box:hover{box-shadow:inset 0 0 0 2px oklch(33% .065 260 / .4)}
+:root[data-style="frost"] .box.done,
+:root[data-style="frost"] button.tick[aria-pressed="true"]{border:0;color:#fff;
+  background:radial-gradient(circle at 32% 28%,#6a82a8 0%,#33486b 45%,#1e2c44 100%);
+  box-shadow:0 4px 10px -4px #1e2c44}
+
+/* ---------------------------------------------------------- buttons */
+/* secondary: a white outlined capsule; primary: a glossy navy capsule */
+:root[data-style="frost"] :is(.mini,.act,.addbutton,.tickfoldbtn){
+  border-radius:999px;background:var(--fr-glass2);border:1px solid var(--line2);color:var(--ink);
+  font:600 .64rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:9px 14px}
+:root[data-style="frost"] :is(.mini,.act,.addbutton):hover{background:var(--fr-sky);
+  border-color:var(--line2);color:var(--ink)}
+:root[data-style="frost"] :is(.mini.go,.act.send,.mini.primary,.act.go){
+  background:var(--fr-navy);color:#fff;border:0;box-shadow:var(--fr-navy-sh)}
+:root[data-style="frost"] :is(.mini.go,.act.send):hover{filter:brightness(1.12);background:var(--fr-navy)}
+:root[data-style="frost"] .act.right{border-style:dashed}
+:root[data-style="frost"] .fab{background:radial-gradient(circle at 32% 26%,#7690b8 0%,#33486b 42%,#1e2c44 100%);
+  color:#fff;border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 10px 24px -6px #1e2c44,0 0 24px -4px oklch(60% .1 245 / .5)}
+:root[data-style="frost"] .ramblefab,
+:root[data-style="frost"] .fabstack>.btour-btn,
+:root[data-style="frost"] .hacts>.btour-btn{background:var(--fr-glass2);border:1px solid var(--fr-edge);
+  color:var(--dim);box-shadow:var(--fr-sh-sm);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* ---------------------------------------------------------- inputs */
+/* capsule fields, sunken fill, no border until focus */
+:root[data-style="frost"] main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=button]):not([type=submit]),select),
+:root[data-style="frost"] .psearch{
+  background:var(--sunken);border:1px solid transparent;border-radius:999px;color:var(--ink);
+  padding:11px 18px;box-shadow:inset 0 1px 2px oklch(45% .06 250 / .1)}
+:root[data-style="frost"] main textarea{background:var(--sunken);border:1px solid transparent;
+  border-radius:22px;color:var(--ink);padding:12px 18px}
+:root[data-style="frost"] main :is(input,textarea,select):focus,
+:root[data-style="frost"] .psearch:focus{outline:0;border-color:transparent;
+  box-shadow:0 0 0 2px oklch(33% .065 260 / .35)}
+:root[data-style="frost"] main ::placeholder{color:var(--faint)}
+:root[data-style="frost"] .todaydoc h2,:root[data-style="frost"] .doc h2{margin:24px 0 12px}
+
+/* ---------------------------------------------------------- links, rules */
+:root[data-style="frost"] main a{color:var(--green)}
+:root[data-style="frost"] main a.plink,:root[data-style="frost"] main a.drow,
+:root[data-style="frost"] main a.flchip{color:inherit}
+:root[data-style="frost"] hr,:root[data-style="frost"] .doc hr{border-color:var(--line)}
+
+/* ---------------------------------------------------------- second pass */
+/* People: every group is one frosted section card with the same gap between
+   (the page's #pneeds rule gave Today's five a white fill and a grey outline) */
+:root[data-style="frost"] .pgroup.pneedonly,
+:root[data-style="frost"] #pneeds{
+  background:var(--fr-glass);border:1px solid var(--fr-edge);border-radius:var(--r-xl);
+  padding:20px 22px 18px;margin:0 0 24px;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:var(--fr-hi),var(--fr-sh)}
+/* person rows: clean white capsules, an even soft shadow all round and a
+   visible glass edge, with a real gap between */
+:root[data-style="frost"] .row.person{background:var(--fr-glass2);
+  border:1px solid rgba(160,185,215,.45);border-radius:26px;
+  box-shadow:0 1px 10px oklch(45% .06 250 / .13)}
+:root[data-style="frost"] .row.person.sev-cold .rowwhy{color:color-mix(in oklab,var(--cold) 78%,#000)}
+:root[data-style="frost"] .row.person[open]{box-shadow:0 2px 16px oklch(45% .06 250 / .2)}
+:root[data-style="frost"] #people .pgroup .stack,
+:root[data-style="frost"] .pgroup .stack{gap:16px}
+/* Everyone: the person-card grids get an equal row and column gap */
+:root[data-style="frost"] #people .csection{margin:0 0 20px}
+:root[data-style="frost"] #people .csection .stack,
+:root[data-style="frost"] #people .pall .stack{gap:16px}
+
+/* Season: Counting down is a glass card of white capsules, the day count first */
+:root[data-style="frost"] .cdcard .cdrow{display:flex;align-items:center;gap:16px;margin:0 0 8px;
+  padding:9px 20px 9px 14px;background:var(--fr-glass2);border:1px solid var(--fr-edge);
+  border-radius:999px;box-shadow:var(--fr-hi),var(--fr-sh-sm)}
+:root[data-style="frost"] .cdcard .cdn{order:-1;flex:none;min-width:6.4rem;
+  font:300 1.7rem/1.1 var(--sans);letter-spacing:-.02em;color:var(--green)}
+:root[data-style="frost"] .cdcard .cdlab{flex:1;min-width:0;font-weight:500;color:var(--ink)}
+:root[data-style="frost"] .cdcard .cddate{color:var(--dim);font-weight:500;white-space:nowrap}
+
+/* Week: frosted day columns with white capsule chips; Today keeps its navy ring */
+:root[data-style="frost"] .wcol{background:var(--fr-glass);border:1px solid var(--fr-edge);
+  border-radius:24px;padding:10px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:var(--fr-hi),var(--fr-sh)}
+:root[data-style="frost"] .wcol.wtoday{border:2px solid #1e2c44;
+  box-shadow:var(--fr-hi),0 0 0 4px rgba(30,44,68,.12),var(--fr-sh)}
+:root[data-style="frost"] .wcol .wchead{color:var(--ink);font-weight:600}
+:root[data-style="frost"] .wtask{background:var(--fr-glass2);
+  border:1px solid rgba(160,185,215,.45);border-radius:18px;
+  box-shadow:0 1px 8px oklch(45% .06 250 / .12)}
+
+/* text set directly on the sky takes the ink colour, so it holds 4.5:1 on the
+   bluest part of the sky */
+:root[data-style="frost"] .eyebrow,
+:root[data-style="frost"] .nwdate,
+:root[data-style="frost"] .csub,
+:root[data-style="frost"] .mshelp,
+:root[data-style="frost"] .szuntil,
+:root[data-style="frost"] .szendedline,
+:root[data-style="frost"] .weekstrip>summary,
+:root[data-style="frost"] .whint,
+:root[data-style="frost"] .whint span{color:var(--ink)}
+
+/* News: each topic group is a frosted section card */
+:root[data-style="frost"] .nwsec{background:var(--fr-glass);border:1px solid var(--fr-edge);
+  border-radius:var(--r-xl);padding:20px 22px 8px;margin:0 0 24px;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:var(--fr-hi),var(--fr-sh)}
+:root[data-style="frost"] .nwsec>h3{font:var(--fr-micro);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+@media (max-width:640px){
+  :root[data-style="frost"] .pgroup.pneedonly,:root[data-style="frost"] #pneeds,
+  :root[data-style="frost"] .nwsec{padding:16px 14px 12px}
+}
+
+/* ---------------------------------------------------------- phone */
+@media (max-width:760px){
+  /* the plan's "How did today go?" strip: the page puts the button in a second
+     column, and Frost's wide caps button squeezes the text, so it stacks */
+  :root[data-style="frost"] .todaydoc .evwrap{grid-template-columns:1fr}
+  :root[data-style="frost"] .todaydoc .evwrap .evjournal{grid-column:1;grid-row:auto;
+    justify-self:start}
+  /* the bar floats as a frosted card, so page text scrolling under it is veiled */
+  :root[data-style="frost"] .top{top:8px;margin:8px 10px 0;padding:8px 14px 10px;
+    border-radius:28px;background:#fff;border:1px solid var(--fr-edge);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    box-shadow:var(--fr-hi),var(--fr-sh)}
+  :root[data-style="frost"] .tabbar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));
+    padding:6px;border:1px solid var(--fr-edge);border-radius:999px;background:#fff;
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    box-shadow:var(--fr-hi),0 16px 34px -14px oklch(40% .07 250 / .45)}
+  /* icon-only items; the one you are on is a pale sky pill with its name */
+  :root[data-style="frost"] .tabbar a{flex:1 1 0;flex-direction:row;justify-content:center;
+    gap:0;padding:11px 0;border-radius:999px;font-size:0;color:var(--dim)}
+  :root[data-style="frost"] .tabbar a.on{flex:2.6 1 0;gap:7px;background:var(--fr-sky);
+    color:var(--green);font:600 .62rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+}
